@@ -1,0 +1,34 @@
+THIRD-PARTY NOTICES
+===================
+
+This package redistributes unmodified files from the projects below. Only the two settings files
+(GTAIV\plugins\GTAIV.EFLC.FusionFix.ini and GTAIV\plugins\GTAIV.EFLC.FusionFix.cfg) were changed,
+to set a 120 FPS gameplay cap, a 60 FPS cutscene cap, cutscene audio sync and borderless fullscreen.
+Full license texts are in the LICENSES folder.
+
+1. FusionFix 5.1.2 (GTAIV.EFLC.FusionFix) by ThirteenAG and contributors
+   License: GNU General Public License v3.0  -> LICENSES\FusionFix-LICENSE.txt
+   Source:  https://github.com/ThirteenAG/GTAIV.EFLC.FusionFix
+   Release: https://github.com/ThirteenAG/GTAIV.EFLC.FusionFix/releases/tag/v5.1.2
+   Files:   GTAIV\d3d9.dll, GTAIV\d3d9.cfg, GTAIV\plugins\GTAIV.EFLC.FusionFix.asi,
+            GTAIV\plugins\GTAIV.EFLC.FusionFix.ini, GTAIV\plugins\GTAIV.EFLC.FusionFix.cfg,
+            GTAIV\update\ (everything in it)
+   The complete corresponding source code for these files is available at the Source link above
+   (tag v5.1.2), as required by the GPL v3.0.
+
+2. Ultimate ASI Loader by ThirteenAG
+   License: MIT  -> LICENSES\Ultimate-ASI-Loader-LICENSE.txt
+   Source:  https://github.com/ThirteenAG/Ultimate-ASI-Loader
+   Files:   GTAIV\dinput8.dll
+
+3. DXVK by Philip Rebohle and contributors (the build bundled with FusionFix 5.1.2)
+   License: zlib/libpng  -> LICENSES\DXVK-LICENSE.txt
+   Source:  https://github.com/doitsujin/dxvk
+   Files:   GTAIV\vulkan.dll
+
+GAME CONTENT
+Grand Theft Auto IV is (c) Rockstar Games / Take-Two Interactive. This package contains no original game
+files and is not affiliated with or endorsed by Rockstar Games, Take-Two Interactive, ThirteenAG or the
+DXVK project. Some files in GTAIV\update\ are FusionFix's edited versions of game data, distributed here
+as they are in the official FusionFix release. You need your own legal copy of
+GTA IV: The Complete Edition to use this.
