@@ -5,6 +5,8 @@
 - gameplay capped at **120 FPS** (uncapped, the game runs in "super speed")
 - cutscenes capped at **60 FPS**, with cutscene audio sync on (no fast-forwarding or audio lag)
 - **borderless fullscreen**
+- **Vulkan** graphics (smoother, and alt-tabbing no longer freezes every screen)
+- the game **pauses when you alt-tab**
 
 FusionFix itself fixes stutter, high-FPS bugs, shadows and effects, gives the game more memory (fewer crashes) and more.
 
@@ -24,6 +26,15 @@ Already have FusionFix? Just copy the two files in [`settings/`](settings) into 
    - **Cutscene Audio Sync → On**
    - If it isn't borderless: turn on **Windowed** and **Borderless**
 5. Quit the game fully and start it again.
+
+## Optional: Ctrl+Alt+D to minimize the game
+
+Win+D ("Show desktop") doesn't work while GTA IV has focus. The [`tools`](tools) folder adds **Ctrl+Alt+D** to minimize the game, and press it again to bring it back:
+
+1. Download `tools/Install hotkey.ps1` and `tools/Minimize GTA IV.ps1` into the same folder.
+2. Right-click `Install hotkey.ps1` → **Run with PowerShell**.
+
+It's a Start menu shortcut with a hotkey, so nothing runs in the background. To remove it, run `Install hotkey.ps1 -Uninstall`.
 
 ## Troubleshooting
 
