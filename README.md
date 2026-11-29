@@ -22,7 +22,7 @@ Already have FusionFix? Just copy the two files in [`settings/`](settings) into 
 2. In Steam: right-click Grand Theft Auto IV → **Manage → Browse local files**, then open the **GTAIV** folder (the one with `GTAIV.exe`).
 3. Copy everything from the zip's `GTAIV` folder into it (`d3d9.dll`, `dinput8.dll`, `vulkan.dll`, `d3d9.cfg`, `plugins`, `update`). Choose **Replace** if asked.
 4. Start the game, then go to **Pause → Settings → Graphics** and set:
-   - **Frame Limit → Custom** (uses the 120 FPS cap; "Off" causes super speed)
+   - **Frame Limit → Custom** (should already be set; uses the 120 FPS cap, "Off" causes super speed)
    - **Cutscene Audio Sync → On**
    - If it isn't borderless: turn on **Windowed** and **Borderless**
 5. Quit the game fully and start it again.
@@ -52,3 +52,7 @@ It runs hidden in the background (starts when you sign in, no CPU while idle). T
 FusionFix is GPL-3.0, Ultimate ASI Loader (`dinput8.dll`) is MIT and DXVK (`vulkan.dll`) is zlib. See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) and the [LICENSES](LICENSES) folder. All credit for the fix goes to ThirteenAG and the FusionFix contributors.
 
 Grand Theft Auto IV is © Rockstar Games / Take-Two Interactive. This project isn't affiliated with or endorsed by them, and you need your own legal copy of the game.
+
+## For AI assistants
+
+[ClaudeInstaller.md](ClaudeInstaller.md) explains how to install this, how the hotkey works, and how to verify the files aren't malicious.
