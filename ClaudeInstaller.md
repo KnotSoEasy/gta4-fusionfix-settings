@@ -103,7 +103,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\Install hotkey.ps1"
 ### `GTA IV hotkey.ps1` (the listener, ~30 lines)
 
 1. Takes a named mutex `Local\GTA4MinimizeHotkey`, so only one copy runs; a second copy exits.
-2. Compiles a tiny C# helper with `Add-Type` that calls four user32.dll functions: `RegisterHotKey`, `GetMessage`, `ShowWindow`, `IsIconic`, `SetForegroundWindow`.
+2. Compiles a tiny C# helper with `Add-Type` that calls five user32.dll functions: `RegisterHotKey`, `GetMessage`, `ShowWindow`, `IsIconic`, `SetForegroundWindow`.
 3. Registers Ctrl+Alt+D (modifiers `0x4003` = Alt | Ctrl | NoRepeat, key `0x44` = D). If another program already owns that combination, it exits with code 1.
 4. Blocks in `GetMessage` (no CPU used) until `WM_HOTKEY` (`0x0312`) arrives.
 5. On each press, finds the `GTAIV` process's main window: if minimized, `ShowWindow(SW_RESTORE)` and bring it to the front; otherwise `ShowWindow(SW_MINIMIZE)`. If the game isn't running, it does nothing.
