@@ -31,10 +31,10 @@ Already have FusionFix? Just copy the two files in [`settings/`](settings) into 
 
 Win+D ("Show desktop") doesn't work while GTA IV has focus. The [`tools`](tools) folder adds **Ctrl+Alt+D** to minimize the game, and press it again to bring it back:
 
-1. Download `tools/Install hotkey.ps1` and `tools/Minimize GTA IV.ps1` into the same folder.
+1. Download `tools/Install hotkey.ps1` and `tools/GTA IV hotkey.ps1` into the same folder.
 2. Right-click `Install hotkey.ps1` → **Run with PowerShell**.
 
-It's a Start menu shortcut with a hotkey, so nothing runs in the background. To remove it, run `Install hotkey.ps1 -Uninstall`.
+It runs hidden in the background (starts when you sign in, no CPU while idle). To remove it, run `Install hotkey.ps1 -Uninstall`.
 
 ## Troubleshooting
 

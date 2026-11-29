@@ -2,9 +2,15 @@
 # Run it once: right-click this file > Run with PowerShell. Run it with -Uninstall to remove it again.
 param([switch]$Uninstall)
 
-$dir  = Join-Path $env:LOCALAPPDATA 'GTA4 Minimize Hotkey'
-$lnk  = Join-Path ([Environment]::GetFolderPath('Programs')) 'Minimize GTA IV.lnk'
+$dir    = Join-Path $env:LOCALAPPDATA 'GTA4 Minimize Hotkey'
+$script = Join-Path $dir 'GTA IV hotkey.ps1'
+$lnk    = Join-Path ([Environment]::GetFolderPath('Startup')) 'GTA IV hotkey.lnk'
+$old    = Join-Path ([Environment]::GetFolderPath('Programs')) 'Minimize GTA IV.lnk'   # earlier version's shortcut
 
+function Stop-Hotkey { Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.CommandLine -like '*GTA IV hotkey.ps1*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force } }
+
+Stop-Hotkey
+Remove-Item $old -ErrorAction SilentlyContinue
 if ($Uninstall) {
     Remove-Item $lnk -ErrorAction SilentlyContinue
     Remove-Item $dir -Recurse -ErrorAction SilentlyContinue
@@ -13,14 +19,13 @@ if ($Uninstall) {
 }
 
 New-Item -ItemType Directory -Force $dir | Out-Null
-Copy-Item (Join-Path $PSScriptRoot 'Minimize GTA IV.ps1') $dir -Force
+Copy-Item (Join-Path $PSScriptRoot 'GTA IV hotkey.ps1') $dir -Force
+Remove-Item (Join-Path $dir 'Minimize GTA IV.ps1') -ErrorAction SilentlyContinue
 
-# A Start menu shortcut with a hotkey: Windows itself listens for the key, no background program needed.
-$s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
-$s.TargetPath  = (Get-Command powershell.exe).Source
-$s.Arguments   = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$dir\Minimize GTA IV.ps1`""
-$s.WindowStyle = 7                                  # start minimized, so no window flashes
-$s.Hotkey      = 'CTRL+ALT+D'
-$s.Description = 'Minimize or restore GTA IV'
+$ps   = (Get-Command powershell.exe).Source
+$argline = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$script`""
+$s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)   # starts it hidden each time you sign in
+$s.TargetPath = $ps; $s.Arguments = $argline; $s.WindowStyle = 7; $s.Description = 'Ctrl+Alt+D minimizes / restores GTA IV'
 $s.Save()
+Start-Process $ps -ArgumentList $argline -WindowStyle Hidden
 Write-Host 'Done. Press Ctrl+Alt+D in GTA IV to minimize it, and again to bring it back.'
